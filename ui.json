@@ -1,0 +1,127 @@
+{
+ "kit": {
+  "theme": "mpc-red",
+  "accent": "ffff4fa0"
+ },
+ "qlinkGroups": "rows",
+ "pages": [
+  {
+   "name": "MAIN",
+   "controls": [
+    {
+     "param": "Preset",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Power",
+     "widget": "switch"
+    },
+    {
+     "param": "Color",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Quality",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Spectral",
+     "widget": "switch"
+    },
+    {
+     "param": "MIDI",
+     "widget": "switch"
+    },
+    {
+     "param": "Octave",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "Output",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Limiter",
+     "widget": "switch"
+    },
+    {
+     "param": "Scene",
+     "widget": "knob",
+     "overlay": "menu"
+    }
+   ]
+  },
+  {
+   "name": "NOTES",
+   "controls": [
+    {
+     "param": "C",
+     "widget": "switch"
+    },
+    {
+     "param": "C#",
+     "widget": "switch"
+    },
+    {
+     "param": "D",
+     "widget": "switch"
+    },
+    {
+     "param": "D#",
+     "widget": "switch"
+    },
+    {
+     "param": "E",
+     "widget": "switch"
+    },
+    {
+     "param": "F",
+     "widget": "switch"
+    },
+    {
+     "param": "F#",
+     "widget": "switch"
+    },
+    {
+     "param": "G",
+     "widget": "switch"
+    },
+    {
+     "param": "G#",
+     "widget": "switch"
+    },
+    {
+     "param": "A",
+     "widget": "switch"
+    },
+    {
+     "param": "A#",
+     "widget": "switch"
+    },
+    {
+     "param": "B",
+     "widget": "switch"
+    },
+    {
+     "param": "Octave",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "MIDI",
+     "widget": "switch"
+    }
+   ]
+  }
+ ],
+ "style": {
+  "background": "ff140c1c",
+  "text": "fffff4e8",
+  "muted": "ffc8b0d0"
+ }
+}
