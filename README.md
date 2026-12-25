@@ -15,6 +15,13 @@ Colorwheel: harmonic resonator and colour sweetener. Tunes any sound to the note
 
 The same zips can be attached to a GitHub release.
 
+
+## Key + Scale selector (new in 1.2)
+
+Pick a **Key** and a **Scale** and the wheel lights the right notes. There are 33 scales, modes and chords: Major, the minors, every mode, pentatonics, Blues, Phrygian Dominant, Hungarian Minor, Double Harmonic, Hirajoshi, In Sen, Whole Tone, Diminished, Chromatic, plus chord shapes (triads, sus, power 5th, 7ths, 9ths, Minor 11th, Dreamy Maj7#11). Tap a note by hand and the scale switches to **Custom**. On PERFORM, tap a selector and turn the data wheel, or double-tap it for the full list (Q6 = Key, Q7 = Scale).
+
+New presets that use the selector: Hyperpop Shine (D Lydian), Slushwave Haze (A Dorian), PlugnB Glow (F# Min9), K-Pop Bright (B Maj Pent), Chiptune Arp (C Triad), Future R&B (Eb Maj9), Dark Trap (C Phryg Dom), Koto Dream (A Hirajoshi), Dreamy Keys (G Maj7#11).
+
 ## Install on the MPC
 
 Needs MPC OS 3.10.1 or later with External Plugin Support turned on:
