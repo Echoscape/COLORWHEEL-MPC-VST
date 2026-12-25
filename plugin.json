@@ -1,7 +1,7 @@
 {
   "name": "Colorwheel",
   "manufacturer": "ECHOSCAPE",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "format": "vst2",
   "kind": "effect",
   "uid": "ECcw",
@@ -10,14 +10,32 @@
   "category": "Effect",
   "shortName": "Colorwhl",
   "knobs": [
-    { "parameter": 2, "label": "Color" },
-    { "parameter": 18, "label": "Octave" },
-    { "parameter": 19, "label": "Output" }
+    {
+      "parameter": 2,
+      "label": "Color"
+    },
+    {
+      "parameter": 18,
+      "label": "Octave"
+    },
+    {
+      "parameter": 19,
+      "label": "Output"
+    }
   ],
   "shiftKnobs": [
-    { "parameter": 0, "label": "Preset" },
-    { "parameter": 3, "label": "Quality" },
-    { "parameter": 5, "label": "Spectral" }
+    {
+      "parameter": 0,
+      "label": "Preset"
+    },
+    {
+      "parameter": 3,
+      "label": "Quality"
+    },
+    {
+      "parameter": 5,
+      "label": "Spectral"
+    }
   ],
   "file32": "VST/colorwheel-arm32.so",
   "file64": "VST/colorwheel-arm64.so",

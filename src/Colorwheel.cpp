@@ -55,7 +55,8 @@ public:
         pLimiter = addParam (mpc::boolParam ("limiter", "Limiter", true));
         {   // the PERFORM screen's backdrop, from intergalactic anime to street pop art (UI only)
             auto sc = mpc::choiceParam ("scene", "Scene", { "Cosmic Orb", "Dusk Highway", "Gold Shore", "Blue Ridge", "Wheat Field",
-                                                           "Pencil Pop", "Crimson Tree", "Wisteria Riot" }, 0);
+                                                           "Pencil Pop", "Crimson Tree", "Wisteria Riot",
+                                                           "Synthwave CRT", "Psychedelic Eye" }, 8);
             sc.automatable = false;
             pScene = addParam (sc);
         }
@@ -161,7 +162,7 @@ private:
         info.name = "Colorwheel";
         info.vendor = "ECHOSCAPE";
         info.uniqueId = MPC_FOURCC ('E', 'C', 'c', 'w');
-        info.version = 1000;
+        info.version = 1100;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;

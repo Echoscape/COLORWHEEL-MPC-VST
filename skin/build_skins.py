@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """build_skins.py - Colorwheel (MPC) touch UI -> ../skins/
 
+  1.1: synthwave CRT look (from the user's CRT/sunset-grid art) with the user's psychedelic eye logo;
+       two new scenes (SYNTHWAVE CRT, the default, and PSYCHEDELIC EYE), neon note discs, switches and panels.
+
   F1 PERFORM  hand-made:
               * THE WHEEL: 12 note discs round a colour wheel (tap to light the notes of your key); each disc
                 glows with its resonance and a dot shows the notes ringing now (MIDI mode included)
@@ -32,7 +35,11 @@ FONTS = "/usr/share/fonts/truetype/google-fonts/ofl"
 INK = (12, 8, 18)
 CREAM = (250, 240, 220)
 NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
-SCENES = ["COSMIC ORB", "DUSK HIGHWAY", "GOLD SHORE", "BLUE RIDGE", "WHEAT FIELD", "PENCIL POP", "CRIMSON TREE", "WISTERIA RIOT"]
+SCENES = ["COSMIC ORB", "DUSK HIGHWAY", "GOLD SHORE", "BLUE RIDGE", "WHEAT FIELD", "PENCIL POP", "CRIMSON TREE", "WISTERIA RIOT",
+          "SYNTHWAVE CRT", "PSYCHEDELIC EYE"]
+NSCENES = len(SCENES)
+ART = os.path.join(HERE, "art")
+NEON_C, NEON_M, NEON_V = (0, 230, 255), (255, 60, 200), (170, 90, 255)
 
 PAGES = [
     ("MAIN", ["Preset", "Power", "Color", "Quality", "Spectral", "MIDI", "Octave", "Output", "Limiter", "Scene"]),
@@ -51,6 +58,8 @@ NODE = 78
 HALO = 128
 KNOB = 176
 RX = 652                                   # right column
+TX0, TSTEP, TW, TH = RX + 6, 61, 54, 36    # scene thumbnails
+LOGO, LOGO_X, LOGO_Y = 92, 1182, -2         # the psychedelic eye medallion, top right
 
 
 def hue(i, s=0.85, v=1.0):
@@ -523,14 +532,61 @@ def scene_wisteria_riot():
     return im
 
 
+def logo_cutout():
+    """The user's psychedelic eye medallion keyed off its black background (keeps its glow)."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    im = Image.open(os.path.join(ART, "logo_psychedelic.jpg")).convert("RGB")
+    a = np.asarray(im).astype(np.float32)
+    lum = a.max(axis=2)
+    h, w = lum.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    r = np.hypot(xx - w * 0.5, yy - h * 0.493)
+    s = w / 1024.0
+    alpha = np.maximum((r < 335 * s).astype(np.float32), np.clip((lum - 30) / 90, 0, 1) * (r < 420 * s))
+    alpha = Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))
+    out = Image.fromarray(np.dstack([a.astype(np.uint8), np.asarray(alpha)]), "RGBA")
+    return out.crop((int(90 * s), int(85 * s), int(935 * s), int(930 * s)))
+
+
+def scene_synthwave_crt():
+    """The user's CRT monitor with the sunset grid, cropped to the screen; the metal plate is lit like glass."""
+    from PIL import Image, ImageEnhance
+    im = Image.open(os.path.join(ART, "synthwave_crt.jpg")).convert("RGB")
+    s = W / im.width
+    im = im.resize((W, int(im.height * s)), Image.LANCZOS)
+    top = (im.height - H) // 2
+    im = im.crop((0, top, W, top + H)).convert("RGBA")
+    im = ImageEnhance.Brightness(im).enhance(0.85)
+    nk.scanlines(im, 22, 3)
+    return im
+
+
+def scene_psychedelic_eye():
+    """Starfield with the logo's swirl as a huge glowing disc behind the wheel."""
+    from PIL import Image, ImageEnhance, ImageFilter
+    im = vgrad([(0, (10, 4, 22)), (0.6, (24, 6, 40)), (1, (6, 2, 14))])
+    stars(im, 320, 81)
+    lg = logo_cutout()
+    big = lg.resize((660, 660), Image.LANCZOS)
+    big = ImageEnhance.Brightness(big).enhance(0.75)
+    im.alpha_composite(big.filter(ImageFilter.GaussianBlur(18)), (WC_X - 330, WC_Y - 330))
+    im.alpha_composite(big, (WC_X - 330, WC_Y - 330))
+    halo = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    nk.Blend(halo).ellipse((900, 380, 1260, 640), fill=(255, 60, 200, 60))
+    im.alpha_composite(halo.filter(ImageFilter.GaussianBlur(60)))
+    sparkles(im, 40, (255, 230, 200), 82)
+    return im
+
+
 SCENE_FUNCS = [scene_cosmic_orb, scene_dusk_highway, scene_gold_shore, scene_blue_ridge, scene_wheat_field,
-               scene_pencil_pop, scene_crimson_tree, scene_wisteria_riot]
+               scene_pencil_pop, scene_crimson_tree, scene_wisteria_riot, scene_synthwave_crt, scene_psychedelic_eye]
 
 
 # ---------------------------------------------------------------- PERFORM tab
 
 def perform(P):
-    c = nk.film_strip("scene", "scene", P("Scene"), 8, 0, 0, W, H)
+    c = nk.film_strip("scene", "scene", P("Scene"), NSCENES, 0, 0, W, H)
     c.append(nk.image("frame", "frame.png", 0, 0, W, H))
     for i in range(12):
         x, y = node_xy(i)
@@ -540,7 +596,7 @@ def perform(P):
         c.append(nk.toggle("note %d" % i, P(NOTES[i]), "non%d.png" % i, "noff%d.png" % i, int(x - NODE / 2), int(y - NODE / 2), NODE, NODE))
         dx, dy = WC_X + (WC_R - 58) * math.cos(math.radians(-90 + 30 * i)), WC_Y + (WC_R - 58) * math.sin(math.radians(-90 + 30 * i))
         c += nk.film_strip("lit %d" % i, "lit", P("Vis Lit %d" % (i + 1)), 3, int(dx - 9), int(dy - 9), 18, 18, first=1)
-    c.append(nk.knob("color", P("Color"), "colorknob.png", 101, WC_X - KNOB // 2, WC_Y - KNOB // 2 - 14, KNOB, KNOB))
+    c.append(nk.knob("color", P("Color"), "colorknob.png", 61, WC_X - KNOB // 2, WC_Y - KNOB // 2 - 14, KNOB, KNOB))
     c.append(nk.value("colorval", P("Color"), WC_X - 60, WC_Y + 62, 120, 30, 22, nk.WHITE))
     # right column
     c.append(nk.value("preset", P("Preset"), RX + 8, 96, 600, 34, 22, CREAM, "left verticallyCentred"))
@@ -549,27 +605,32 @@ def perform(P):
         c.append(nk.toggle("sw %d" % k, P(name), "sw%d_on.png" % k, "sw%d_off.png" % k, RX + k * 122, 142, 118, 54))
     for k, (name, lab) in enumerate([("Octave", "OCTAVE"), ("Output", "OUTPUT")]):
         x = RX + 10 + k * 150
-        c.append(nk.knob("k %s" % name, P(name), "knob%d.png" % k, 64, x, 228, 110, 110))
-        c.append(nk.value("kv %s" % name, P(name), x - 10, 340, 130, 26, 17, nk.WHITE))
+        c.append(nk.knob("k %s" % name, P(name), "knob%d.png" % k, 64, x, 240, 100, 100))
+        c.append(nk.value("kv %s" % name, P(name), x - 20, 336, 150, 32, 22, nk.WHITE))
     for b in range(12):
         c += nk.film_strip("spec %d" % b, "spec", P("Vis Spec %d" % (b + 1)), 12, 960 + b * 22, 222, 18, 140, first=1)
     c += nk.film_strip("in", "meter", P("Vis In"), 16, 1236 - 0, 222, 12, 140, first=1)
     c += nk.film_strip("out", "meter", P("Vis Out"), 16, 1252, 222, 12, 140, first=1)
-    for k in range(8):
-        c.append(nk.button("pick %d" % k, "thumbsel.png", "blank.png", P("Scene"), k, 8, RX + 2 + k * 76, 410, 72, 52))
-    c.append(nk.value("scenename", P("Scene"), RX + 8, 516, 300, 28, 18, CREAM, "left verticallyCentred"))
-    c.append(nk.text("hint", "TAP NOTES TO LIGHT YOUR KEY   Q1 COLOR  Q2 OCTAVE  Q3 OUTPUT  Q4 PRESET  Q5 SCENE", 18, 594, 1240, 26, 13, CREAM))
+    for k in range(NSCENES):
+        c.append(nk.button("pick %d" % k, "thumbsel.png", "blank.png", P("Scene"), k, NSCENES, TX0 + k * TSTEP - 4, 410, TW + 8, 52))
+    c.append(nk.image("logo", "logo.png", LOGO_X, LOGO_Y, LOGO, LOGO))
+    c.append(nk.value("scenename", P("Scene"), RX + 8, 512, 360, 34, 22, CREAM, "left verticallyCentred"))
     return c
 
 
-def panel(im, box, fill=(12, 8, 18, 170), outline=INK, width=4, radius=18, shadow=True):
+def panel(im, box, fill=(8, 6, 20, 200), outline=NEON_C, width=2, radius=14, shadow=True):
+    """Dark CRT glass with a glowing neon edge and a fine top highlight."""
     from PIL import Image, ImageDraw
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     if shadow:
-        d.rounded_rectangle((box[0] + 7, box[1] + 7, box[2] + 7, box[3] + 7), radius, fill=(0, 0, 0, 120))
-    d.rounded_rectangle(box, radius, fill=fill, outline=outline + (255,), width=width)
+        d.rounded_rectangle((box[0] + 5, box[1] + 6, box[2] + 5, box[3] + 6), radius, fill=(0, 0, 0, 110))
+    d.rounded_rectangle(box, radius, fill=fill)
+    d.line((box[0] + radius, box[1] + 3, box[2] - radius, box[1] + 3), fill=(255, 255, 255, 40), width=2)
     im.alpha_composite(lay)
+    line = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(line).rounded_rectangle(box, radius, outline=outline + (255,), width=width)
+    im.alpha_composite(nk.glow(line, 6, 1.1))
 
 
 def make_images(out):
@@ -590,46 +651,56 @@ def make_images(out):
         a0, a1 = -90 + 30 * i - 15, -90 + 30 * i + 15
         d.pieslice((WC_X - R, WC_Y - R, WC_X + R, WC_Y + R), a0, a1, fill=hue(i, 0.9, 0.9) + (120,))
     d.ellipse((WC_X - R + 34, WC_Y - R + 34, WC_X + R - 34, WC_Y + R - 34), fill=(10, 6, 16, 235))
-    d.ellipse((WC_X - R, WC_Y - R, WC_X + R, WC_Y + R), outline=INK + (255,), width=6)
-    d.ellipse((WC_X - 112, WC_Y - 126, WC_X + 112, WC_Y + 98), fill=(20, 12, 28, 230), outline=INK + (255,), width=5)
+    d.ellipse((WC_X - 112, WC_Y - 126, WC_X + 112, WC_Y + 98), fill=(10, 6, 24, 235))
     fr.alpha_composite(ring)
+    rim = Image.new("RGBA", (W, H), (0, 0, 0, 0))               # neon rims: outer cyan, inner magenta, hub violet
+    rd = ImageDraw.Draw(rim)
+    rd.ellipse((WC_X - R, WC_Y - R, WC_X + R, WC_Y + R), outline=NEON_C + (255,), width=3)
+    rd.ellipse((WC_X - R + 34, WC_Y - R + 34, WC_X + R - 34, WC_Y + R - 34), outline=NEON_M + (220,), width=2)
+    rd.ellipse((WC_X - 112, WC_Y - 126, WC_X + 112, WC_Y + 98), outline=NEON_V + (255,), width=3)
+    fr.alpha_composite(nk.glow(rim, 8, 1.2))
     rnd = random.Random(70)
     for i in range(12):
         x, y = node_xy(i)
         a = math.radians(-90 + 30 * i)
         lx, ly = WC_X + (R + 22) * math.cos(a), WC_Y + (R + 22) * math.sin(a)
-    panel(fr, (RX - 12, 82, W - 10, 206))
-    panel(fr, (RX - 12, 214, 940, 376))
-    panel(fr, (950, 214, W - 10, 376))
-    panel(fr, (RX - 12, 384, W - 10, 556))
+    panel(fr, (RX - 12, 82, W - 10, 206), outline=NEON_M)
+    panel(fr, (RX - 12, 214, 940, 376), outline=NEON_C)
+    panel(fr, (950, 214, W - 10, 376), outline=NEON_V)
+    panel(fr, (RX - 12, 384, W - 10, 556), outline=NEON_M)
     t = ImageDraw.Draw(fr)
     cap = font("black", 13)
-    t.text((RX + 4, 88), "PRESET", font=cap, fill=(255, 220, 90, 255))
-    t.text((960, 362), "SPECTRUM", font=font("black", 11), fill=(255, 220, 90, 255))
-    t.text((1228, 362), "IN OUT", font=font("black", 9), fill=(255, 220, 90, 255))
-    t.text((RX + 4, 392), "SCENE  -  INTERGALACTIC  >>>  POP ART", font=cap, fill=(255, 220, 90, 255))
+    t.text((RX + 4, 88), "PRESET", font=cap, fill=NEON_M + (255,))
+    t.text((960, 362), "SPECTRUM", font=font("black", 11), fill=NEON_V + (255,))
+    for k, lab in enumerate(["OCTAVE", "OUTPUT"]):
+        t.text((RX + 65 + k * 150, 226), lab, font=font("black", 13), fill=NEON_C + (255,), anchor="mt")
+    t.text((1228, 362), "IN OUT", font=font("black", 9), fill=NEON_V + (255,))
+    t.text((RX + 4, 392), "SCENE  -  SYNTHWAVE  >>>  PSYCHEDELIA  >>>  POP ART", font=cap, fill=NEON_M + (255,))
     for k, im in enumerate(thumbs):                       # scene thumbnails
-        th = im.resize((68, 44)).convert("RGBA")
-        x, y = RX + 6 + k * 76, 414
-        ImageDraw.Draw(fr).rectangle((x - 2, y - 2, x + 69, y + 45), fill=INK + (255,))
+        th = im.resize((TW, TH)).convert("RGBA")
+        x, y = TX0 + k * TSTEP, 418
+        ImageDraw.Draw(fr).rectangle((x - 2, y - 2, x + TW + 1, y + TH + 1), fill=(0, 0, 0, 255), outline=NEON_C + (160,))
         fr.alpha_composite(th, (x, y))
-        ImageDraw.Draw(fr).text((x + 34, y + 54), str(k + 1), font=font("black", 12), fill=CREAM + (255,), anchor="mm")
+        ImageDraw.Draw(fr).text((x + TW // 2, y + TH + 12), str(k + 1), font=font("black", 12), fill=CREAM + (255,), anchor="mm")
     # title: anime-sharp letters with a pop-art offset shadow, plus marker byline
     title = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     td = ImageDraw.Draw(title)
-    f = font("anton", 64)
-    td.text((RX + 6, 2), "COLORWHEEL", font=f, fill=INK + (255,))
+    f = font("anton", 60)
     x = RX
     for k, ch in enumerate("COLORWHEEL"):
-        td.text((x, -4), ch, font=f, fill=hue(k * 1.2, 0.8, 1.0) + (255,))
+        td.text((x, -2), ch, font=f, fill=hue(k * 1.2, 0.75, 1.0) + (255,))
         x += f.getlength(ch)
-    fr.alpha_composite(title)
-    marker_text(fr, (x + 14, 30), "by ECHOSCAPE", 22, CREAM, 71, 6, outline=INK)
-    t.text((18, 10), "TAP THE KEY", font=font("black", 14), fill=CREAM + (255,))
+    fr.alpha_composite(nk.glow(title, 7, 1.0))
+    ImageDraw.Draw(fr).text((x + 14, 44), "by ECHOSCAPE", font=font("black", 16), fill=NEON_C + (255,), anchor="lm")
+    t.text((18, 10), "TAP THE KEY", font=font("black", 14), fill=NEON_C + (255,))
+    t.text((640, 606), "TAP NOTES TO LIGHT YOUR KEY      Q1 COLOR   Q2 OCTAVE   Q3 OUTPUT   Q4 PRESET   Q5 SCENE",
+           font=font("black", 16), fill=CREAM + (230,), anchor="mm")
+    lg = logo_cutout().resize((LOGO, LOGO), Image.LANCZOS)
+    nk.save(lg, out, "logo.png")
     nk.save(fr, out, "frame.png")
 
     # bg for generated pages: a darkened scene
-    pg = thumbs[0].copy()
+    pg = thumbs[8].copy()
     pg.alpha_composite(Image.new("RGBA", (W, H), (10, 6, 16, 150)))
     nk.save(pg.convert("RGB").convert("RGBA"), out, "bg_pages.png")
 
@@ -640,14 +711,15 @@ def make_images(out):
             im = Image.new("RGBA", (NODE, NODE), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
             m = 6
-            if on:
-                d.ellipse((m + 4, m + 4, NODE - m + 2, NODE - m + 2), fill=INK + (255,))
-                d.ellipse((m, m, NODE - m - 2, NODE - m - 2), fill=col + (255,), outline=INK + (255,), width=5)
-                d.ellipse((m + 12, m + 10, m + 26, m + 22), fill=(255, 255, 255, 170))
-                d.text((NODE / 2 - 1, NODE / 2 - 2), NOTES[i], font=fnote, fill=INK + (255,), anchor="mm")
-            else:
-                d.ellipse((m, m, NODE - m - 2, NODE - m - 2), fill=(26, 18, 34, 235), outline=col + (200,), width=3)
-                d.text((NODE / 2 - 1, NODE / 2 - 2), NOTES[i], font=fnote, fill=col + (170,), anchor="mm")
+            if on:                                        # lit: glowing hue glass with a white rim
+                d.ellipse((m, m, NODE - m - 2, NODE - m - 2), fill=col + (255,), outline=(255, 255, 255, 255), width=3)
+                d.ellipse((m + 12, m + 9, m + 28, m + 21), fill=(255, 255, 255, 150))
+                d.text((NODE / 2 - 1, NODE / 2 - 2), NOTES[i], font=fnote, fill=(16, 8, 30, 255), anchor="mm")
+                im = nk.glow(im, 5, 1.2)
+            else:                                         # unlit: dark CRT glass with a thin neon rim
+                d.ellipse((m, m, NODE - m - 2, NODE - m - 2), fill=(12, 8, 26, 235), outline=col + (230,), width=2)
+                d.text((NODE / 2 - 1, NODE / 2 - 2), NOTES[i], font=fnote, fill=col + (190,), anchor="mm")
+                im = nk.glow(im, 3, 0.7)
             nk.save(im, out, ("non%d.png" if on else "noff%d.png") % i)
         for k in range(1, 16):                           # resonance halo
             im = Image.new("RGBA", (HALO, HALO), (0, 0, 0, 0))
@@ -664,7 +736,7 @@ def make_images(out):
     nk.save(nk.glow(lit2, 4, 1.4), out, "lit02.png")
 
     # COLOR knob: chunky inked dial with a rainbow arc that runs hot past 100 %
-    frames = 101
+    frames = 61
     strip = Image.new("RGBA", (KNOB, KNOB * frames), (0, 0, 0, 0))
     for k in range(frames):
         tt = k / (frames - 1)
@@ -690,10 +762,9 @@ def make_images(out):
         for on in (True, False):
             im = Image.new("RGBA", (118, 54), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
-            if on:
-                d.rounded_rectangle((7, 9, 115, 51), 10, fill=INK + (255,))
-            d.rounded_rectangle((3, 5, 111, 47), 10, fill=(pcols[k] if on else (30, 22, 40)) + (255,), outline=INK + (255,) if on else pcols[k] + (255,), width=4)
-            d.text((57, 26), lab, font=font("black", 15 if len(lab) < 7 else 12), fill=(INK if on else pcols[k]) + (255,), anchor="mm")
+            d.rounded_rectangle((5, 7, 112, 47), 12, fill=(pcols[k] if on else (14, 10, 28)) + (255,), outline=(255, 255, 255, 255) if on else pcols[k] + (255,), width=2)
+            d.text((58, 27), lab, font=font("black", 15 if len(lab) < 7 else 12), fill=((16, 8, 30) if on else pcols[k]) + (255,), anchor="mm")
+            im = nk.glow(im, 6 if on else 3, 1.2 if on else 0.6)
             nk.save(im, out, "sw%d_%s.png" % (k, "on" if on else "off"))
     for k in range(1, 12):                               # spectrum bars: hue climbs with the bar
         im = Image.new("RGBA", (18, 140), (0, 0, 0, 0))
@@ -710,8 +781,8 @@ def make_images(out):
             col = (60, 230, 140) if s < 90 else (255, 214, 0) if s < 120 else (255, 60, 90)
             d.rectangle((1, 140 - s - 5, 10, 140 - s - 1), fill=col + (255,))
         nk.save(im, out, "meter%02d.png" % k)
-    sel = Image.new("RGBA", (72, 52), (0, 0, 0, 0))
-    ImageDraw.Draw(sel).rectangle((0, 0, 71, 51), outline=(255, 236, 0, 255), width=4)
+    sel = Image.new("RGBA", (TW + 8, 52), (0, 0, 0, 0))
+    ImageDraw.Draw(sel).rectangle((2, 4, TW + 5, TH + 9), outline=(255, 236, 0, 255), width=3)
     nk.save(sel, out, "thumbsel.png")
 
 
@@ -723,15 +794,15 @@ def main():
     ap.add_argument("--preview", default=None)
     ap.add_argument("--scenes", default=None, help="write a contact sheet of the 8 scenes here")
     a = ap.parse_args()
-    custom = [dict(name="PERFORM", key=0, sub=0, build=perform, qlinks=QLINKS, bg="scene00.png")]
+    custom = [dict(name="PERFORM", key=0, sub=0, build=perform, qlinks=QLINKS, bg="scene08.png")]
     dest = nk.build(PROJECT, a.sdk, PAGES, FN, custom, THEME, make_images, DYNAMIC, BIPOLAR, out=a.out, basic=a.basic)
     if a.preview and not a.basic:
         nk.preview(dest, "PERFORM", a.preview)
     if a.scenes:
         from PIL import Image
         sheet = Image.new("RGB", (W, H), (0, 0, 0))
-        for k in range(8):
-            im = Image.open(os.path.join(dest, "scene%02d.png" % k)).resize((W // 4, H // 2))
+        for k in range(min(8, NSCENES)):
+            im = Image.open(os.path.join(dest, "scene%02d.png" % (k + NSCENES - 8))).resize((W // 4, H // 2))
             sheet.paste(im, ((k % 4) * (W // 4), (k // 4) * (H // 2)))
         sheet.save(a.scenes)
 
