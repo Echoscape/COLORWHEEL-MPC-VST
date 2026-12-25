@@ -7,6 +7,7 @@ Colorwheel: harmonic resonator and colour sweetener. Tunes any sound to the note
 | | |
 |---|---|
 | ![MAIN](previews/Colorwheel_MAIN.png) | ![NOTES](previews/Colorwheel_NOTES.png) |
+| ![SCENES](previews/Colorwheel_SCENES.png) |   |
 
 ## Downloads (version 1.0.0)
 
@@ -28,6 +29,10 @@ Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Supp
   3. Restart the MPC, then load Colorwheel as an insert effect.
 
 Each zip also has an INSTALL.txt.
+
+## Source
+
+Full MPC Plugin SDK project: `src/` (engine and plugin), `skin/` (skin builder), `skins/` (built skin), `ui.json`, `plugin.json`, plus the original notes in `PLUGIN-NOTES.md`. Build with `python3 tools/build.py "plugins/Colorwheel" --target all` from the SDK.
 
 *Screens above are rendered with the MPC Plugin SDK previewer; XY pads and live meters are drawn by the MPC itself.*
 
