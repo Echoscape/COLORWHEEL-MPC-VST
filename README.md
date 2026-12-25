@@ -35,3 +35,7 @@ Full MPC Plugin SDK project: `src/` (engine and plugin), `skin/` (skin builder),
 
 ---
 ECHOSCAPE · [thumpermusic.us](https://www.thumpermusic.us) · [Bandcamp](https://thumper1.bandcamp.com/) · [Ko-fi](https://ko-fi.com/jamiestarrmusic)
+
+**Psychedelic Eye scene:**
+
+![Psychedelic Eye scene](previews/Colorwheel_PERFORM_PsychedelicEye.png)
