@@ -978,6 +978,336 @@
               }
             ]
           }
+        },
+        {
+          "key": "pick_preset",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": true,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "2600e6ff",
+                    "outlineColour": "ff00e6ff",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 2.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 302 36"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "SemiBold",
+                        "height": 22.0
+                      },
+                      "colour": "fffaf0dc",
+                      "justification": "left verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Hide",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "6 2 292 34"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "pick_key",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": true,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "2600e6ff",
+                    "outlineColour": "ff00e6ff",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 2.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 70 36"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "SemiBold",
+                        "height": 22.0
+                      },
+                      "colour": "ffffffff",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Hide",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "4 2 48 34"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "pick_scale",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": true,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "2600e6ff",
+                    "outlineColour": "ff00e6ff",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 2.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 216 36"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "SemiBold",
+                        "height": 22.0
+                      },
+                      "colour": "ffffffff",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Hide",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "4 2 194 34"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -992,7 +1322,16 @@
           "Color Growl (Chromatic)",
           "MIDI Tracked (Dynamic)",
           "Sub Colour (A Minor)",
-          "Glass Sparkle (F Lydian)"
+          "Glass Sparkle (F Lydian)",
+          "Hyperpop Shine (D Lydian)",
+          "Slushwave Haze (A Dorian)",
+          "PlugnB Glow (F# Min9)",
+          "K-Pop Bright (B Maj Pent)",
+          "Chiptune Arp (C Triad)",
+          "Future R&B (Eb Maj9)",
+          "Dark Trap (C Phryg Dom)",
+          "Koto Dream (A Hirajoshi)",
+          "Dreamy Keys (G Maj7#11)"
         ]
       },
       {
@@ -1127,6 +1466,62 @@
           "Wisteria Riot",
           "Synthwave CRT",
           "Psychedelic Eye"
+        ]
+      },
+      {
+        "key": "Parameter 22",
+        "value": [
+          "Custom",
+          "Major",
+          "Natural Minor",
+          "Harmonic Minor",
+          "Melodic Minor",
+          "Dorian",
+          "Phrygian",
+          "Lydian",
+          "Mixolydian",
+          "Locrian",
+          "Major Pentatonic",
+          "Minor Pentatonic",
+          "Blues",
+          "Phrygian Dominant",
+          "Hungarian Minor",
+          "Double Harmonic",
+          "Hirajoshi",
+          "In Sen",
+          "Whole Tone",
+          "Diminished",
+          "Chromatic",
+          "Major Triad",
+          "Minor Triad",
+          "Sus2",
+          "Sus4",
+          "Power (5th)",
+          "Major 7th",
+          "Minor 7th",
+          "Dominant 7th",
+          "Add9",
+          "Major 9th",
+          "Minor 9th",
+          "Minor 11th",
+          "Dreamy Maj7#11"
+        ]
+      },
+      {
+        "key": "Parameter 23",
+        "value": [
+          "C",
+          "C#",
+          "D",
+          "D#",
+          "E",
+          "F",
+          "F#",
+          "G",
+          "G#",
+          "A",
+          "A#",
+          "B"
         ]
       }
     ],
@@ -1487,7 +1882,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1516,7 +1911,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1545,7 +1940,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1574,7 +1969,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1603,7 +1998,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1632,7 +2027,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1661,7 +2056,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1690,7 +2085,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1719,7 +2114,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1748,7 +2143,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1777,7 +2172,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1806,7 +2201,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1835,7 +2230,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1864,7 +2259,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1893,7 +2288,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 22",
+                  "handleName": "Parameter 24",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1922,7 +2317,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1951,7 +2346,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -1980,7 +2375,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2009,7 +2404,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2038,7 +2433,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2067,7 +2462,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2096,7 +2491,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2125,7 +2520,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2154,7 +2549,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2183,7 +2578,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2212,7 +2607,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2241,7 +2636,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2270,7 +2665,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2299,7 +2694,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2328,7 +2723,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 23",
+                  "handleName": "Parameter 25",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2357,7 +2752,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2386,7 +2781,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2415,7 +2810,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2444,7 +2839,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2473,7 +2868,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2502,7 +2897,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2531,7 +2926,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2560,7 +2955,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2589,7 +2984,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2618,7 +3013,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2647,7 +3042,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2676,7 +3071,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2705,7 +3100,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2734,7 +3129,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2763,7 +3158,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 24",
+                  "handleName": "Parameter 26",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2792,7 +3187,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2821,7 +3216,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2850,7 +3245,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2879,7 +3274,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2908,7 +3303,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2937,7 +3332,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2966,7 +3361,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -2995,7 +3390,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3024,7 +3419,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3053,7 +3448,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3082,7 +3477,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3111,7 +3506,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3140,7 +3535,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3169,7 +3564,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3198,7 +3593,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 25",
+                  "handleName": "Parameter 27",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3227,7 +3622,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3256,7 +3651,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3285,7 +3680,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3314,7 +3709,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3343,7 +3738,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3372,7 +3767,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3401,7 +3796,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3430,7 +3825,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3459,7 +3854,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3488,7 +3883,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3517,7 +3912,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3546,7 +3941,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3575,7 +3970,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3604,7 +3999,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3633,7 +4028,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 26",
+                  "handleName": "Parameter 28",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3662,7 +4057,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3691,7 +4086,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3720,7 +4115,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3749,7 +4144,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3778,7 +4173,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3807,7 +4202,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3836,7 +4231,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3865,7 +4260,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3894,7 +4289,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3923,7 +4318,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3952,7 +4347,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -3981,7 +4376,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4010,7 +4405,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4039,7 +4434,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4068,7 +4463,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 27",
+                  "handleName": "Parameter 29",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4097,7 +4492,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4126,7 +4521,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4155,7 +4550,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4184,7 +4579,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4213,7 +4608,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4242,7 +4637,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4271,7 +4666,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4300,7 +4695,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4329,7 +4724,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4358,7 +4753,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4387,7 +4782,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4416,7 +4811,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4445,7 +4840,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4474,7 +4869,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4503,7 +4898,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 28",
+                  "handleName": "Parameter 30",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4532,7 +4927,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4561,7 +4956,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4590,7 +4985,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4619,7 +5014,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4648,7 +5043,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4677,7 +5072,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4706,7 +5101,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4735,7 +5130,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4764,7 +5159,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4793,7 +5188,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4822,7 +5217,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4851,7 +5246,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4880,7 +5275,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4909,7 +5304,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4938,7 +5333,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 29",
+                  "handleName": "Parameter 31",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4967,7 +5362,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -4996,7 +5391,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5025,7 +5420,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5054,7 +5449,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5083,7 +5478,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5112,7 +5507,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5141,7 +5536,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5170,7 +5565,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5199,7 +5594,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5228,7 +5623,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5257,7 +5652,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5286,7 +5681,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5315,7 +5710,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5344,7 +5739,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5373,7 +5768,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 30",
+                  "handleName": "Parameter 32",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5402,7 +5797,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5431,7 +5826,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5460,7 +5855,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5489,7 +5884,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5518,7 +5913,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5547,7 +5942,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5576,7 +5971,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5605,7 +6000,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5634,7 +6029,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5663,7 +6058,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5692,7 +6087,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5721,7 +6116,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5750,7 +6145,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5779,7 +6174,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5808,7 +6203,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 31",
+                  "handleName": "Parameter 33",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5837,7 +6232,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5866,7 +6261,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5895,7 +6290,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5924,7 +6319,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5953,7 +6348,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -5982,7 +6377,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6011,7 +6406,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6040,7 +6435,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6069,7 +6464,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6098,7 +6493,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6127,7 +6522,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6156,7 +6551,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6185,7 +6580,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6214,7 +6609,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6243,7 +6638,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 32",
+                  "handleName": "Parameter 34",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6272,7 +6667,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6301,7 +6696,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6330,7 +6725,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6359,7 +6754,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6388,7 +6783,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6417,7 +6812,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6446,7 +6841,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6475,7 +6870,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6504,7 +6899,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6533,7 +6928,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6562,7 +6957,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6591,7 +6986,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6620,7 +7015,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6649,7 +7044,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6678,7 +7073,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 33",
+                  "handleName": "Parameter 35",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6736,7 +7131,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 34",
+                  "handleName": "Parameter 36",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6765,7 +7160,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 34",
+                  "handleName": "Parameter 36",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6823,7 +7218,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 35",
+                  "handleName": "Parameter 37",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6852,7 +7247,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 35",
+                  "handleName": "Parameter 37",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6910,7 +7305,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 36",
+                  "handleName": "Parameter 38",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6939,7 +7334,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 36",
+                  "handleName": "Parameter 38",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6997,7 +7392,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 37",
+                  "handleName": "Parameter 39",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7026,7 +7421,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 37",
+                  "handleName": "Parameter 39",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7084,7 +7479,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 38",
+                  "handleName": "Parameter 40",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7113,7 +7508,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 38",
+                  "handleName": "Parameter 40",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7171,7 +7566,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 39",
+                  "handleName": "Parameter 41",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7200,7 +7595,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 39",
+                  "handleName": "Parameter 41",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7258,7 +7653,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 40",
+                  "handleName": "Parameter 42",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7287,7 +7682,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 40",
+                  "handleName": "Parameter 42",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7345,7 +7740,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 41",
+                  "handleName": "Parameter 43",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7374,7 +7769,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 41",
+                  "handleName": "Parameter 43",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7432,7 +7827,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 42",
+                  "handleName": "Parameter 44",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7461,7 +7856,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 42",
+                  "handleName": "Parameter 44",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7519,7 +7914,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 43",
+                  "handleName": "Parameter 45",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7548,7 +7943,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 43",
+                  "handleName": "Parameter 45",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7606,7 +8001,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 44",
+                  "handleName": "Parameter 46",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7635,7 +8030,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 44",
+                  "handleName": "Parameter 46",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7693,7 +8088,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 45",
+                  "handleName": "Parameter 47",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7722,7 +8117,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 3,
-                  "handleName": "Parameter 45",
+                  "handleName": "Parameter 47",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7809,37 +8204,87 @@
               "version": 2,
               "componentData": {
                 "version": 1,
-                "name": "preset",
-                "type": "Label",
+                "name": "pick Preset",
+                "type": "pick_preset",
                 "data": {
                   "version": 1,
-                  "textStyle": {
-                    "version": 1,
-                    "font": {
-                      "version": 1,
-                      "name": "Titillium Web",
-                      "style": "SemiBold",
-                      "height": 22.0
-                    },
-                    "colour": "fffaf0dc",
-                    "justification": "left verticallyCentred",
-                    "case": "Original"
-                  },
-                  "type": "Value",
-                  "handleName": "Parameter 0"
+                  "handleName": "Data"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Hide",
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "660 96 600 34"
+                "bounds": "654 98 302 36"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "pick Key",
+                "type": "pick_key",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "964 98 70 36"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "pick Scale",
+                "type": "pick_scale",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1044 98 216 36"
               }
             },
             {
@@ -8131,7 +8576,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8160,7 +8605,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8189,7 +8634,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8218,7 +8663,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8247,7 +8692,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8276,7 +8721,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8305,7 +8750,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8334,7 +8779,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8363,7 +8808,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8392,7 +8837,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8421,7 +8866,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 48",
+                  "handleName": "Parameter 50",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8450,7 +8895,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8479,7 +8924,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8508,7 +8953,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8537,7 +8982,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8566,7 +9011,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8595,7 +9040,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8624,7 +9069,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8653,7 +9098,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8682,7 +9127,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8711,7 +9156,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8740,7 +9185,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 49",
+                  "handleName": "Parameter 51",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8769,7 +9214,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8798,7 +9243,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8827,7 +9272,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8856,7 +9301,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8885,7 +9330,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8914,7 +9359,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8943,7 +9388,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -8972,7 +9417,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9001,7 +9446,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9030,7 +9475,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9059,7 +9504,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 50",
+                  "handleName": "Parameter 52",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9088,7 +9533,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9117,7 +9562,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9146,7 +9591,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9175,7 +9620,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9204,7 +9649,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9233,7 +9678,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9262,7 +9707,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9291,7 +9736,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9320,7 +9765,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9349,7 +9794,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9378,7 +9823,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 51",
+                  "handleName": "Parameter 53",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9407,7 +9852,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9436,7 +9881,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9465,7 +9910,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9494,7 +9939,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9523,7 +9968,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9552,7 +9997,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9581,7 +10026,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9610,7 +10055,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9639,7 +10084,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9668,7 +10113,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9697,7 +10142,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 52",
+                  "handleName": "Parameter 54",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9726,7 +10171,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9755,7 +10200,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9784,7 +10229,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9813,7 +10258,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9842,7 +10287,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9871,7 +10316,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9900,7 +10345,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9929,7 +10374,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9958,7 +10403,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -9987,7 +10432,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10016,7 +10461,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 53",
+                  "handleName": "Parameter 55",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10045,7 +10490,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10074,7 +10519,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10103,7 +10548,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10132,7 +10577,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10161,7 +10606,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10190,7 +10635,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10219,7 +10664,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10248,7 +10693,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10277,7 +10722,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10306,7 +10751,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10335,7 +10780,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 54",
+                  "handleName": "Parameter 56",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10364,7 +10809,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10393,7 +10838,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10422,7 +10867,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10451,7 +10896,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10480,7 +10925,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10509,7 +10954,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10538,7 +10983,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10567,7 +11012,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10596,7 +11041,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10625,7 +11070,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10654,7 +11099,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 55",
+                  "handleName": "Parameter 57",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10683,7 +11128,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10712,7 +11157,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10741,7 +11186,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10770,7 +11215,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10799,7 +11244,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10828,7 +11273,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10857,7 +11302,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10886,7 +11331,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10915,7 +11360,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10944,7 +11389,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -10973,7 +11418,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 56",
+                  "handleName": "Parameter 58",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11002,7 +11447,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11031,7 +11476,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11060,7 +11505,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11089,7 +11534,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11118,7 +11563,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11147,7 +11592,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11176,7 +11621,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11205,7 +11650,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11234,7 +11679,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11263,7 +11708,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11292,7 +11737,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 57",
+                  "handleName": "Parameter 59",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11321,7 +11766,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11350,7 +11795,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11379,7 +11824,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11408,7 +11853,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11437,7 +11882,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11466,7 +11911,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11495,7 +11940,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11524,7 +11969,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11553,7 +11998,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11582,7 +12027,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11611,7 +12056,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 58",
+                  "handleName": "Parameter 60",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11640,7 +12085,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11669,7 +12114,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11698,7 +12143,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11727,7 +12172,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11756,7 +12201,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11785,7 +12230,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11814,7 +12259,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11843,7 +12288,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11872,7 +12317,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11901,7 +12346,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11930,7 +12375,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 12,
-                  "handleName": "Parameter 59",
+                  "handleName": "Parameter 61",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11959,7 +12404,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11988,7 +12433,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12017,7 +12462,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12046,7 +12491,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12075,7 +12520,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12104,7 +12549,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12133,7 +12578,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12162,7 +12607,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12191,7 +12636,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12220,7 +12665,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12249,7 +12694,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12278,7 +12723,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12307,7 +12752,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12336,7 +12781,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12365,7 +12810,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 46",
+                  "handleName": "Parameter 48",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12394,7 +12839,7 @@
                   "offImage": "blank.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12423,7 +12868,7 @@
                   "offImage": "blank.png",
                   "buttonId": 2,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12452,7 +12897,7 @@
                   "offImage": "blank.png",
                   "buttonId": 3,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12481,7 +12926,7 @@
                   "offImage": "blank.png",
                   "buttonId": 4,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12510,7 +12955,7 @@
                   "offImage": "blank.png",
                   "buttonId": 5,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12539,7 +12984,7 @@
                   "offImage": "blank.png",
                   "buttonId": 6,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12568,7 +13013,7 @@
                   "offImage": "blank.png",
                   "buttonId": 7,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12597,7 +13042,7 @@
                   "offImage": "blank.png",
                   "buttonId": 8,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12626,7 +13071,7 @@
                   "offImage": "blank.png",
                   "buttonId": 9,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12655,7 +13100,7 @@
                   "offImage": "blank.png",
                   "buttonId": 10,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12684,7 +13129,7 @@
                   "offImage": "blank.png",
                   "buttonId": 11,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12713,7 +13158,7 @@
                   "offImage": "blank.png",
                   "buttonId": 12,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12742,7 +13187,7 @@
                   "offImage": "blank.png",
                   "buttonId": 13,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12771,7 +13216,7 @@
                   "offImage": "blank.png",
                   "buttonId": 14,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12800,7 +13245,7 @@
                   "offImage": "blank.png",
                   "buttonId": 15,
                   "numButtonsInGroup": 16,
-                  "handleName": "Parameter 47",
+                  "handleName": "Parameter 49",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -13231,6 +13676,64 @@
               "version": 2,
               "componentData": {
                 "version": 1,
+                "name": "Key",
+                "type": "knobUniMenu",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "343 45 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Scale",
+                "type": "knobUniMenu",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "663 45 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
                 "name": "Power",
                 "type": "toggle",
                 "data": {
@@ -13253,7 +13756,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 45 278 107"
+                "bounds": "983 45 278 107"
               }
             },
             {
@@ -13282,7 +13785,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 45 278 107"
+                "bounds": "23 196 278 107"
               }
             },
             {
@@ -13311,7 +13814,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 45 278 107"
+                "bounds": "343 196 278 107"
               }
             },
             {
@@ -13340,7 +13843,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 196 278 107"
+                "bounds": "663 196 278 107"
               }
             },
             {
@@ -13369,7 +13872,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 196 278 107"
+                "bounds": "983 196 278 107"
               }
             },
             {
@@ -13398,7 +13901,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 196 278 107"
+                "bounds": "23 346 278 107"
               }
             },
             {
@@ -13427,7 +13930,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 196 278 107"
+                "bounds": "343 346 278 107"
               }
             },
             {
@@ -13456,7 +13959,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 346 278 107"
+                "bounds": "663 346 278 107"
               }
             },
             {
@@ -13485,7 +13988,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 346 278 107"
+                "bounds": "983 346 278 107"
               }
             }
           ]
@@ -13493,7 +13996,7 @@
         "qlinkBoundsData": [
           "13 35 1258 127",
           "13 186 1258 127",
-          "13 336 618 127"
+          "13 336 1258 127"
         ]
       },
       {
@@ -13872,6 +14375,64 @@
               "version": 2,
               "componentData": {
                 "version": 1,
+                "name": "Key",
+                "type": "knobUniMenu",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "23 497 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Scale",
+                "type": "knobUniMenu",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "343 497 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
                 "name": "Octave",
                 "type": "knobBi",
                 "data": {
@@ -13894,7 +14455,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 497 278 107"
+                "bounds": "663 497 278 107"
               }
             },
             {
@@ -13923,7 +14484,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 497 278 107"
+                "bounds": "983 497 278 107"
               }
             }
           ]
@@ -13932,7 +14493,7 @@
           "13 35 1258 127",
           "13 186 1258 127",
           "13 336 1258 127",
-          "13 487 618 127"
+          "13 487 1258 127"
         ]
       }
     ]

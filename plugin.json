@@ -1,7 +1,7 @@
 {
   "name": "Colorwheel",
   "manufacturer": "ECHOSCAPE",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "format": "vst2",
   "kind": "effect",
   "uid": "ECcw",
@@ -29,17 +29,17 @@
       "label": "Preset"
     },
     {
-      "parameter": 3,
-      "label": "Quality"
+      "parameter": 23,
+      "label": "Key"
     },
     {
-      "parameter": 5,
-      "label": "Spectral"
+      "parameter": 22,
+      "label": "Scale"
     }
   ],
   "file32": "VST/colorwheel-arm32.so",
   "file64": "VST/colorwheel-arm64.so",
-  "description": "Colorwheel: harmonic resonator and colour sweetener. Tunes any sound to the notes of your key (or the notes you play over MIDI) with 12 tuned comb resonators per octave. Port of KHRM by klknn (Boost License 1.0).",
+  "description": "Colorwheel: harmonic resonator and colour sweetener. Tunes any sound to the notes of your key (or the notes you play over MIDI) with 12 tuned comb resonators per octave. Key + Scale selector with 33 scales, modes and chords. Port of KHRM by klknn (Boost License 1.0).",
   "author": "ECHOSCAPE",
   "url": "https://www.thumpermusic.us/",
   "license": "BSL-1.0"

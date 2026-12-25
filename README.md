@@ -8,10 +8,10 @@ Colorwheel: harmonic resonator and colour sweetener. Tunes any sound to the note
 |---|---|
 | ![MAIN](previews/Colorwheel_MAIN.png) | ![NOTES](previews/Colorwheel_NOTES.png) |
 
-## Downloads (version 1.1.0)
+## Downloads (version 1.2.0)
 
-- [`ECHOSCAPE-Colorwheel-v1.1.0-MPC-Gen1.zip`](dist/ECHOSCAPE-Colorwheel-v1.1.0-MPC-Gen1.zip): MPC Live, Live II, One, One+, X, X SE, Key 61/37, Force (32-bit)
-- [`ECHOSCAPE-Colorwheel-v1.1.0-MPC-Gen2.zip`](dist/ECHOSCAPE-Colorwheel-v1.1.0-MPC-Gen2.zip): MPC Live III, MPC XL and later (64-bit); effects also load on the MPC Sample
+- [`ECHOSCAPE-Colorwheel-v1.2.0-MPC-Gen1.zip`](dist/ECHOSCAPE-Colorwheel-v1.2.0-MPC-Gen1.zip): MPC Live, Live II, One, One+, X, X SE, Key 61/37, Force (32-bit)
+- [`ECHOSCAPE-Colorwheel-v1.2.0-MPC-Gen2.zip`](dist/ECHOSCAPE-Colorwheel-v1.2.0-MPC-Gen2.zip): MPC Live III, MPC XL and later (64-bit); effects also load on the MPC Sample
 
 The same zips can be attached to a GitHub release.
 
@@ -35,7 +35,3 @@ Full MPC Plugin SDK project: `src/` (engine and plugin), `skin/` (skin builder),
 
 ---
 ECHOSCAPE · [thumpermusic.us](https://www.thumpermusic.us) · [Bandcamp](https://thumper1.bandcamp.com/) · [Ko-fi](https://ko-fi.com/jamiestarrmusic)
-
-**Psychedelic Eye scene:**
-
-![Psychedelic Eye scene](previews/Colorwheel_PERFORM_PsychedelicEye.png)
