@@ -10,6 +10,8 @@
 #include "core/KhrmDsp.h"
 #include "Vis.h"
 
+#include <algorithm>
+#include <array>
 #include <cstring>
 #include <memory>
 #include <string>
@@ -19,17 +21,75 @@ namespace {
 
 const char* const kNoteNames[12] = { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
 
-struct Preset { const char* name; float color; int quality; bool midi, spectral; bool notes[12]; int octave; };
-// the six KHRM factory presets, then two ECHOSCAPE additions
+// Scale selector: "Custom" keeps whatever notes are lit; every other entry lights its notes from the Key.
+struct Scale { const char* name; int steps[12]; int count; };
+const Scale kScales[] = {
+    { "Custom",            {}, 0 },
+    { "Major",             { 0, 2, 4, 5, 7, 9, 11 }, 7 },
+    { "Natural Minor",     { 0, 2, 3, 5, 7, 8, 10 }, 7 },
+    { "Harmonic Minor",    { 0, 2, 3, 5, 7, 8, 11 }, 7 },
+    { "Melodic Minor",     { 0, 2, 3, 5, 7, 9, 11 }, 7 },
+    { "Dorian",            { 0, 2, 3, 5, 7, 9, 10 }, 7 },
+    { "Phrygian",          { 0, 1, 3, 5, 7, 8, 10 }, 7 },
+    { "Lydian",            { 0, 2, 4, 6, 7, 9, 11 }, 7 },
+    { "Mixolydian",        { 0, 2, 4, 5, 7, 9, 10 }, 7 },
+    { "Locrian",           { 0, 1, 3, 5, 6, 8, 10 }, 7 },
+    { "Major Pentatonic",  { 0, 2, 4, 7, 9 }, 5 },
+    { "Minor Pentatonic",  { 0, 3, 5, 7, 10 }, 5 },
+    { "Blues",             { 0, 3, 5, 6, 7, 10 }, 6 },
+    { "Phrygian Dominant", { 0, 1, 4, 5, 7, 8, 10 }, 7 },
+    { "Hungarian Minor",   { 0, 2, 3, 6, 7, 8, 11 }, 7 },
+    { "Double Harmonic",   { 0, 1, 4, 5, 7, 8, 11 }, 7 },
+    { "Hirajoshi",         { 0, 2, 3, 7, 8 }, 5 },
+    { "In Sen",            { 0, 1, 5, 7, 10 }, 5 },
+    { "Whole Tone",        { 0, 2, 4, 6, 8, 10 }, 6 },
+    { "Diminished",        { 0, 2, 3, 5, 6, 8, 9, 11 }, 8 },
+    { "Chromatic",         { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 }, 12 },
+    { "Major Triad",       { 0, 4, 7 }, 3 },
+    { "Minor Triad",       { 0, 3, 7 }, 3 },
+    { "Sus2",              { 0, 2, 7 }, 3 },
+    { "Sus4",              { 0, 5, 7 }, 3 },
+    { "Power (5th)",       { 0, 7 }, 2 },
+    { "Major 7th",         { 0, 4, 7, 11 }, 4 },
+    { "Minor 7th",         { 0, 3, 7, 10 }, 4 },
+    { "Dominant 7th",      { 0, 4, 7, 10 }, 4 },
+    { "Add9",              { 0, 2, 4, 7 }, 4 },
+    { "Major 9th",         { 0, 2, 4, 7, 11 }, 5 },
+    { "Minor 9th",         { 0, 2, 3, 7, 10 }, 5 },
+    { "Minor 11th",        { 0, 2, 3, 5, 7, 10 }, 6 },
+    { "Dreamy Maj7#11",    { 0, 4, 6, 7, 11 }, 5 },
+};
+constexpr int kNumScales = (int) (sizeof (kScales) / sizeof (kScales[0]));
+
+std::array<bool, 12> scaleNotes (int scale, int key)
+{
+    std::array<bool, 12> n {};
+    const Scale& sc = kScales[std::clamp (scale, 1, kNumScales - 1)];
+    for (int k = 0; k < sc.count; ++k) n[(size_t) ((sc.steps[k] + key) % 12)] = true;
+    return n;
+}
+
+struct Preset { const char* name; float color; int quality; bool midi, spectral; bool notes[12]; int octave;
+                int key = -1, scale = -1; };   // key/scale >= 0: the notes come from the scale selector
+// the six KHRM factory presets, two ECHOSCAPE additions, then scale-selector presets
 const Preset kPresets[] = {
-    { "Colour Bass (E Minor)",       0.85f, 1, false, true,  { 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1 }, 0 },
-    { "Sparkle Lead (C Major)",      0.95f, 1, false, true,  { 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0 }, 0 },
+    { "Colour Bass (E Minor)",       0.85f, 1, false, true,  { 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1 }, 0 , 4, 11 },
+    { "Sparkle Lead (C Major)",      0.95f, 1, false, true,  { 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0 }, 0 , 0, 10 },
     { "Melodic Drum (Pentatonic)",   0.60f, 0, false, true,  { 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0 }, 0 },
     { "Ethereal Vocal (Dreamy 7th)", 1.15f, 1, false, false, { 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1 }, 0 },
-    { "Color Growl (Chromatic)",     0.70f, 1, false, true,  { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }, 0 },
-    { "MIDI Tracked (Dynamic)",      0.90f, 0, true,  true,  { 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1 }, 0 },
-    { "Sub Colour (A Minor)",        0.90f, 1, false, true,  { 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0 }, -1 },
-    { "Glass Sparkle (F Lydian)",    0.75f, 1, false, true,  { 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1 }, 1 },
+    { "Color Growl (Chromatic)",     0.70f, 1, false, true,  { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }, 0 , 0, 20 },
+    { "MIDI Tracked (Dynamic)",      0.90f, 0, true,  true,  { 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1 }, 0 , 4, 11 },
+    { "Sub Colour (A Minor)",        0.90f, 1, false, true,  { 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0 }, -1 , 9, 11 },
+    { "Glass Sparkle (F Lydian)",    0.75f, 1, false, true,  { 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1 }, 1 , 5, 7 },
+    { "Hyperpop Shine (D Lydian)",   1.00f, 1, false, true,  {}, 1,  2, 7 },
+    { "Slushwave Haze (A Dorian)",   1.25f, 1, false, false, {}, 0,  9, 5 },
+    { "PlugnB Glow (F# Min9)",       0.90f, 1, false, true,  {}, 0,  6, 31 },
+    { "K-Pop Bright (B Maj Pent)",   0.80f, 1, false, true,  {}, 0, 11, 10 },
+    { "Chiptune Arp (C Triad)",      0.70f, 0, false, true,  {}, 1,  0, 21 },
+    { "Future R&B (Eb Maj9)",        1.05f, 1, false, false, {}, 0,  3, 30 },
+    { "Dark Trap (C Phryg Dom)",     0.95f, 1, false, true,  {}, -1, 0, 13 },
+    { "Koto Dream (A Hirajoshi)",    0.85f, 1, false, true,  {}, 0,  9, 16 },
+    { "Dreamy Keys (G Maj7#11)",     1.10f, 1, false, false, {}, 0,  7, 33 },
 };
 constexpr int kNumPresets = (int) (sizeof (kPresets) / sizeof (kPresets[0]));
 
@@ -60,6 +120,13 @@ public:
             sc.automatable = false;
             pScene = addParam (sc);
         }
+        {
+            std::vector<std::string> sn;
+            for (const auto& sc : kScales) sn.push_back (sc.name);
+            pScale = addParam (mpc::choiceParam ("scale", "Scale", sn, 0));
+        }
+        // Key after Scale: a state load restores the scale first, then the key re-lights its notes
+        pKey = addParam (mpc::choiceParam ("key", "Key", { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" }, 4));
         // visuals (display only)
         auto vis = [&] (const std::string& id, const std::string& name, int steps)
         {
@@ -152,7 +219,13 @@ public:
 
     void parameterChanged (int index, float plain) override
     {
-        if (index == pPreset && ! applying) applyPreset ((int) std::lround (plain));
+        if (applying) return;
+        if (index == pPreset) applyPreset ((int) std::lround (plain));
+        else if (index == pScale || index == pKey) applyScale();
+        else if (index >= pNote[0] && index <= pNote[11] && getInt (pScale) != 0 && ! matchesScale (getInt (pScale), getInt (pKey)))
+        {   // a note was changed by hand: the scale is now custom
+            applying = true; set (pScale, 0.0f); applying = false;
+        }
     }
 
 private:
@@ -162,7 +235,7 @@ private:
         info.name = "Colorwheel";
         info.vendor = "ECHOSCAPE";
         info.uniqueId = MPC_FOURCC ('E', 'C', 'c', 'w');
-        info.version = 1100;
+        info.version = 1200;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;
@@ -183,9 +256,36 @@ private:
         set (pQuality, (float) p.quality);
         set (pMidi, p.midi ? 1.0f : 0.0f);
         set (pSpectral, p.spectral ? 1.0f : 0.0f);
-        for (int k = 0; k < 12; ++k) set (pNote[k], p.notes[k] ? 1.0f : 0.0f);
+        std::array<bool, 12> notes {};
+        for (int k = 0; k < 12; ++k) notes[(size_t) k] = p.notes[k];
+        if (p.scale > 0) notes = scaleNotes (p.scale, p.key);
+        for (int k = 0; k < 12; ++k) set (pNote[k], notes[(size_t) k] ? 1.0f : 0.0f);
         set (pOctave, (float) p.octave);
         set (pPower, 1.0f);
+        // show the preset's key and scale in the selector (Custom if it isn't a named scale)
+        int key = p.key >= 0 ? p.key : 0, scale = p.scale > 0 ? p.scale : 0;
+        if (scale == 0)
+            for (int sc = 1; sc < kNumScales && scale == 0; ++sc)
+                for (int r = 0; r < 12; ++r)
+                    if (scaleNotes (sc, r) == notes) { scale = sc; key = r; break; }
+        set (pKey, (float) key);
+        set (pScale, (float) scale);
+        applying = false;
+    }
+
+    bool matchesScale (int scale, int key)
+    {
+        const auto n = scaleNotes (scale, key);
+        for (int k = 0; k < 12; ++k) if (getBool (pNote[k]) != n[(size_t) k]) return false;
+        return true;
+    }
+    void applyScale()
+    {
+        const int scale = getInt (pScale);
+        if (scale == 0) return;   // Custom: leave the lit notes alone
+        const auto n = scaleNotes (scale, getInt (pKey));
+        applying = true;
+        for (int k = 0; k < 12; ++k) set (pNote[k], n[(size_t) k] ? 1.0f : 0.0f);
         applying = false;
     }
 
@@ -220,7 +320,7 @@ private:
         }
     };
 
-    int pPreset, pPower, pColor, pQuality, pMidi, pSpectral, pNote[12], pOctave, pOutput, pLimiter, pScene;
+    int pPreset, pKey, pScale, pPower, pColor, pQuality, pMidi, pSpectral, pNote[12], pOctave, pOutput, pLimiter, pScene;
     int pVisNote, pVisLit, pVisIn, pVisOut, pVisSpec;
     cw::Engine dsp;
     Limiter limiter;

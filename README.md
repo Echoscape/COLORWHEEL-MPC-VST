@@ -8,12 +8,19 @@ Colorwheel: harmonic resonator and colour sweetener. Tunes any sound to the note
 |---|---|
 | ![MAIN](previews/Colorwheel_MAIN.png) | ![NOTES](previews/Colorwheel_NOTES.png) |
 
-## Downloads (version 1.1.0)
+## Downloads (version 1.2.0)
 
-- [`ECHOSCAPE-Colorwheel-v1.1.0-MPC-Gen1.zip`](dist/ECHOSCAPE-Colorwheel-v1.1.0-MPC-Gen1.zip): MPC Live, Live II, One, One+, X, X SE, Key 61/37, Force (32-bit)
-- [`ECHOSCAPE-Colorwheel-v1.1.0-MPC-Gen2.zip`](dist/ECHOSCAPE-Colorwheel-v1.1.0-MPC-Gen2.zip): MPC Live III, MPC XL and later (64-bit); effects also load on the MPC Sample
+- [`ECHOSCAPE-Colorwheel-v1.2.0-MPC-Gen1.zip`](dist/ECHOSCAPE-Colorwheel-v1.2.0-MPC-Gen1.zip): MPC Live, Live II, One, One+, X, X SE, Key 61/37, Force (32-bit)
+- [`ECHOSCAPE-Colorwheel-v1.2.0-MPC-Gen2.zip`](dist/ECHOSCAPE-Colorwheel-v1.2.0-MPC-Gen2.zip): MPC Live III, MPC XL and later (64-bit); effects also load on the MPC Sample
 
 The same zips can be attached to a GitHub release.
+
+
+## Key + Scale selector (new in 1.2)
+
+Pick a **Key** and a **Scale** and the wheel lights the right notes. There are 33 scales, modes and chords: Major, the minors, every mode, pentatonics, Blues, Phrygian Dominant, Hungarian Minor, Double Harmonic, Hirajoshi, In Sen, Whole Tone, Diminished, Chromatic, plus chord shapes (triads, sus, power 5th, 7ths, 9ths, Minor 11th, Dreamy Maj7#11). Tap a note by hand and the scale switches to **Custom**. On PERFORM, tap a selector and turn the data wheel, or double-tap it for the full list (Q6 = Key, Q7 = Scale).
+
+New presets that use the selector: Hyperpop Shine (D Lydian), Slushwave Haze (A Dorian), PlugnB Glow (F# Min9), K-Pop Bright (B Maj Pent), Chiptune Arp (C Triad), Future R&B (Eb Maj9), Dark Trap (C Phryg Dom), Koto Dream (A Hirajoshi), Dreamy Keys (G Maj7#11).
 
 ## Install on the MPC
 
@@ -35,7 +42,3 @@ Full MPC Plugin SDK project: `src/` (engine and plugin), `skin/` (skin builder),
 
 ---
 ECHOSCAPE · [thumpermusic.us](https://www.thumpermusic.us) · [Bandcamp](https://thumper1.bandcamp.com/) · [Ko-fi](https://ko-fi.com/jamiestarrmusic)
-
-**Psychedelic Eye scene:**
-
-![Psychedelic Eye scene](previews/Colorwheel_PERFORM_PsychedelicEye.png)

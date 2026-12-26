@@ -42,13 +42,13 @@ ART = os.path.join(HERE, "art")
 NEON_C, NEON_M, NEON_V = (0, 230, 255), (255, 60, 200), (170, 90, 255)
 
 PAGES = [
-    ("MAIN", ["Preset", "Power", "Color", "Quality", "Spectral", "MIDI", "Octave", "Output", "Limiter", "Scene"]),
-    ("NOTES", NOTES + ["Octave", "MIDI"]),
+    ("MAIN", ["Preset", "Key", "Scale", "Power", "Color", "Quality", "Spectral", "MIDI", "Octave", "Output", "Limiter", "Scene"]),
+    ("NOTES", NOTES + ["Key", "Scale", "Octave", "MIDI"]),
 ]
 FN = {"MAIN": (1, 0), "NOTES": (2, 0)}
 DYNAMIC = set()
 BIPOLAR = ("Octave",)
-QLINKS = ["Color", "Octave", "Output", "Preset", "Scene", "Quality", "Spectral", "MIDI",
+QLINKS = ["Color", "Octave", "Output", "Preset", "Scene", "Key", "Scale", "MIDI",
           "C", "D", "E", "F", "G", "A", "B", "Power"]
 THEME = {"kit": "mpc-red", "accent": "ffff4fa0", "background": "ff140c1c", "text": "fffff4e8", "muted": "ffc8b0d0"}
 
@@ -60,6 +60,8 @@ KNOB = 176
 RX = 652                                   # right column
 TX0, TSTEP, TW, TH = RX + 6, 61, 54, 36    # scene thumbnails
 LOGO, LOGO_X, LOGO_Y = 92, 1182, -2         # the psychedelic eye medallion, top right
+# key / scale selector chips in the preset panel: (param, x, y, w, h); double-tap opens the list
+PICKS = [("Preset", RX + 2, 98, 302, 36), ("Key", RX + 312, 98, 70, 36), ("Scale", RX + 392, 98, 216, 36)]
 
 
 def hue(i, s=0.85, v=1.0):
@@ -599,7 +601,9 @@ def perform(P):
     c.append(nk.knob("color", P("Color"), "colorknob.png", 61, WC_X - KNOB // 2, WC_Y - KNOB // 2 - 14, KNOB, KNOB))
     c.append(nk.value("colorval", P("Color"), WC_X - 60, WC_Y + 62, 120, 30, 22, nk.WHITE))
     # right column
-    c.append(nk.value("preset", P("Preset"), RX + 8, 96, 600, 34, 22, CREAM, "left verticallyCentred"))
+    for name, x, y, w, h in PICKS:   # tap to focus (data wheel), double-tap for the list
+        c.append(nk.entry("pick %s" % name, "pick_%s" % name.lower(), nk.O(("version", 1), ("handleName", "Data")),
+                          nk.bounds(x, y, w, h, focus="Yes"), [("Data", P(name))]))
     sw = [("Power", "POWER"), ("Quality", "HQ"), ("Spectral", "SPECTRAL"), ("MIDI", "MIDI"), ("Limiter", "LIMIT")]
     for k, (name, lab) in enumerate(sw):
         c.append(nk.toggle("sw %d" % k, P(name), "sw%d_on.png" % k, "sw%d_off.png" % k, RX + k * 122, 142, 118, 54))
@@ -670,7 +674,14 @@ def make_images(out):
     panel(fr, (RX - 12, 384, W - 10, 556), outline=NEON_M)
     t = ImageDraw.Draw(fr)
     cap = font("black", 13)
-    t.text((RX + 4, 88), "PRESET", font=cap, fill=NEON_M + (255,))
+    t.text((RX + 4, 86), "PRESET", font=cap, fill=NEON_M + (255,))
+    t.text((RX + 314, 86), "KEY", font=cap, fill=NEON_C + (255,))
+    t.text((RX + 394, 86), "SCALE", font=cap, fill=NEON_C + (255,))
+    for name, x, y, w, h in PICKS[1:]:
+        chip = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(chip).rounded_rectangle((x, y + 2, x + w, y + h), 9, fill=(10, 4, 30, 210), outline=NEON_C + (255,), width=2)
+        fr.alpha_composite(nk.glow(chip, 5, 0.8))
+        ImageDraw.Draw(fr).polygon([(x + w - 16, y + 16), (x + w - 6, y + 16), (x + w - 11, y + 23)], fill=NEON_C + (255,))
     t.text((960, 362), "SPECTRUM", font=font("black", 11), fill=NEON_V + (255,))
     for k, lab in enumerate(["OCTAVE", "OUTPUT"]):
         t.text((RX + 65 + k * 150, 226), lab, font=font("black", 13), fill=NEON_C + (255,), anchor="mt")
@@ -693,8 +704,8 @@ def make_images(out):
     fr.alpha_composite(nk.glow(title, 7, 1.0))
     ImageDraw.Draw(fr).text((x + 14, 44), "by ECHOSCAPE", font=font("black", 16), fill=NEON_C + (255,), anchor="lm")
     t.text((18, 10), "TAP THE KEY", font=font("black", 14), fill=NEON_C + (255,))
-    t.text((640, 606), "TAP NOTES TO LIGHT YOUR KEY      Q1 COLOR   Q2 OCTAVE   Q3 OUTPUT   Q4 PRESET   Q5 SCENE",
-           font=font("black", 16), fill=CREAM + (230,), anchor="mm")
+    t.text((640, 606), "TAP NOTES   DOUBLE-TAP KEY/SCALE FOR LIST   Q1 COLOR Q2 OCTAVE Q3 OUTPUT Q4 PRESET Q5 SCENE Q6 KEY Q7 SCALE",
+           font=font("black", 15), fill=CREAM + (230,), anchor="mm")
     lg = logo_cutout().resize((LOGO, LOGO), Image.LANCZOS)
     nk.save(lg, out, "logo.png")
     nk.save(fr, out, "frame.png")
@@ -786,6 +797,31 @@ def make_images(out):
     nk.save(sel, out, "thumbsel.png")
 
 
+def add_pick_defs(path):
+    """Local component definitions for the PERFORM selector chips: a focus ring plus the value text.
+    Tap = focus (data wheel / Q-link), double-tap or Enter = the full list in the kit's menu overlay."""
+    tui = nk.load_pairs(path)
+    defs = nk.get(nk.get(nk.get(tui, "pageData"), "componentDefinitions"), "localComponentDefinitions")
+    for name, x, y, w, h in PICKS:
+        col = CREAM if name == "Preset" else (255, 255, 255)
+        just = "left verticallyCentred" if name == "Preset" else "horizontallyCentred verticallyCentred"
+        tx, tw = (6, w - 10) if name == "Preset" else (4, w - 22)
+        focus = nk.entry("focus", "Focus", nk.O(("version", 1), ("backgroundColour", "2600e6ff"), ("outlineColour", "ff00e6ff"),
+                                                ("backgroundInset", 2.0), ("outlineThickness", 2.0)),
+                         nk.O(("version", 1), ("acceptsHWFocus", "No"), ("showWhenDataModelInvalid", "Show"),
+                              ("whenVisible", "WhenFocussed"), ("boundsType", "Absolute"), ("bounds", "0 0 %d %d" % (w, h))))
+        val = nk.label_value("value", "Data", tx, 2, tw, h - 2, 22, nk.argb(col), just)
+        act = lambda on, hd, add: nk.O(("version", 1), ("onAction", on), ("handler", hd), ("handleName", "Data"), ("additionalData", add))
+        bg = nk.O(("version", 1), ("colour", "00000000"), ("image", ""))
+        comp = nk.O(("version", 2),
+                    ("actions", [act("Mouse Down", "Q-Link", ""), act("Double Click", "Show Overlay", "menu overlay"),
+                                 act("Enter Pressed", "Show Overlay", "menu overlay")]),
+                    ("backgroundData", nk.O(("version", 1), ("focussed", bg), ("unfocussed", nk.O(*list(bg))))),
+                    ("ignoreMousePresses", False), ("disableCoarseDataWheel", True), ("componentsData", [focus, val]))
+        defs.append(nk.O(("key", "pick_%s" % name.lower()), ("value", comp)))
+    open(path, "w").write(nk.dump_pairs(tui) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sdk", required=True)
@@ -796,6 +832,8 @@ def main():
     a = ap.parse_args()
     custom = [dict(name="PERFORM", key=0, sub=0, build=perform, qlinks=QLINKS, bg="scene08.png")]
     dest = nk.build(PROJECT, a.sdk, PAGES, FN, custom, THEME, make_images, DYNAMIC, BIPOLAR, out=a.out, basic=a.basic)
+    if not a.basic:
+        add_pick_defs(os.path.join(dest, "TUI.json"))
     if a.preview and not a.basic:
         nk.preview(dest, "PERFORM", a.preview)
     if a.scenes:
